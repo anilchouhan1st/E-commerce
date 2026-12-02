@@ -1,0 +1,122 @@
+.em-admin-shell {
+  min-height: 100vh;
+  display: flex;
+  background: var(--bg-page);
+}
+
+.em-admin-sidebar {
+  width: 264px;
+  flex-shrink: 0;
+  border-right: 1px solid var(--border-subtle);
+  background: var(--bg-cream);
+  padding: 24px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+
+.em-admin-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 28px;
+}
+
+.em-admin-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  border: 1px solid transparent;
+  transition: background-color var(--transition-fast), color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.em-admin-link:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.em-admin-link.active {
+  background: var(--accent);
+  color: #faf9f1;
+}
+
+.em-admin-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.em-admin-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  padding: 16px 28px;
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.em-admin-content {
+  padding: 28px;
+  max-width: 1280px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.em-admin-mobile-toggle {
+  display: none;
+}
+
+.em-admin-backdrop {
+  display: none;
+}
+
+@media (max-width: 960px) {
+  .em-admin-mobile-toggle {
+    display: inline-flex;
+  }
+
+  .em-admin-sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    z-index: 120;
+    transform: translateX(-100%);
+    transition: transform var(--transition-smooth);
+  }
+
+  .em-admin-sidebar.open {
+    transform: translateX(0);
+  }
+
+  .em-admin-backdrop.open {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 110;
+    background: rgba(10, 22, 16, 0.5);
+  }
+
+  .em-admin-content {
+    padding: 20px 16px;
+  }
+
+  .em-admin-topbar {
+    padding: 14px 16px;
+  }
+}
