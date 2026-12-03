@@ -129,7 +129,7 @@ function Cart() {
                 >
                   +
                 </button>
-                <p>Total: ₹{(item.product?.price || 0) * item.quantity}</p>
+                <p>Total: ₹{(item.product?.price || 0) * item.quantity}</p> 
               </div>
           </div>
         ))}

@@ -1,0 +1,40 @@
+.em-pdp-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 56px;
+  align-items: start;
+}
+
+.em-pdp-media {
+  position: sticky;
+  top: 96px;
+  height: 540px;
+  background: var(--bg-media);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+}
+
+.em-pdp-specs {
+  margin-top: 28px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.em-pdp-spec-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: 13.5px;
+}
+
+@media (max-width: 960px) {
+  .em-pdp-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .em-pdp-media {
+    position: static;
+    height: 360px;
+  }
+}
